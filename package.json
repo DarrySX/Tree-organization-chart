@@ -1,17 +1,18 @@
 {
-  "name": "interactive-org-chart",
+  "name": "organigrama-interactivo",
   "version": "1.0.0",
-  "description": "A beautiful, interactive organization chart built with Next.js, React Flow, and Tailwind CSS",
+  "description": "Un hermoso organigrama interactivo construido con Next.js, React Flow y Tailwind CSS",
   "private": true,
   "keywords": [
-    "organization-chart",
-    "org-chart",
+    "organigrama",
+    "organigrama-interactivo",
     "react-flow",
     "nextjs",
     "typescript",
     "tailwindcss",
-    "employee-management",
-    "interactive-diagram"
+    "gestion-empleados",
+    "diagrama-interactivo",
+    "jerarquia-empresarial"
   ],
   "author": "Your Name <your.email@example.com>",
   "license": "MIT",

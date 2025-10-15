@@ -16,19 +16,19 @@ export default function Home() {
               </div>
               <div>
                 <h1 className="text-2xl font-bold bg-gradient-to-r from-slate-900 to-slate-600 bg-clip-text text-transparent">
-                  Interactive Org Chart
+                  Organigrama Interactivo
                 </h1>
-                <p className="text-sm text-slate-600">Modern Organization Management</p>
+                <p className="text-sm text-slate-600">Gestión Moderna de Organizaciones</p>
               </div>
             </div>
             <div className="flex items-center space-x-6 text-sm text-slate-600">
               <div className="flex items-center space-x-2">
                 <Users className="h-4 w-4" />
-                <span>50+ Employees</span>
+                <span>50+ Empleados</span>
               </div>
               <div className="flex items-center space-x-2">
                 <GitBranch className="h-4 w-4" />
-                <span>Multi-level Hierarchy</span>
+                <span>Jerarquía Multi-nivel</span>
               </div>
             </div>
           </div>

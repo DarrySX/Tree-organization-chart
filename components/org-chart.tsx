@@ -239,11 +239,11 @@ export function OrgChart({ initialData }: OrgChartProps) {
           </Button>
         </Panel>
         <Panel position="bottom-right" className="m-4">
-          <div className="bg-white/80 backdrop-blur-sm rounded-lg border border-white/20 shadow-lg p-3">
-            <div className="text-xs text-slate-600 space-y-1">
+          <div className="bg-card/80 backdrop-blur-sm rounded-lg border border-border/20 shadow-lg p-3">
+            <div className="text-xs text-muted-foreground space-y-1">
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                <span>Click para editar empleado</span>
+                <span>Clic para editar empleado</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
@@ -251,7 +251,7 @@ export function OrgChart({ initialData }: OrgChartProps) {
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
-                <span>Scroll para zoom</span>
+                <span>Rueda del ratón para zoom</span>
               </div>
             </div>
           </div>

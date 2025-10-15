@@ -5,14 +5,14 @@ import { Analytics } from '@vercel/analytics/react'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Interactive Org Chart | Modern Organization Management',
-  description: 'A beautiful, interactive organization chart built with Next.js and React Flow. Features CRUD operations, responsive design, and modern UI components.',
+  title: 'Organigrama Interactivo | Gestión Moderna de Organizaciones',
+  description: 'Un hermoso organigrama interactivo construido con Next.js y React Flow. Incluye operaciones CRUD, diseño responsive y componentes de UI modernos.',
   generator: 'Next.js',
-  keywords: 'organization chart, org chart, react flow, next.js, employee management, interactive diagram',
-  authors: [{ name: 'Your Name' }],
+  keywords: 'organigrama, organigrama interactivo, react flow, next.js, gestión de empleados, diagrama interactivo, jerarquía empresarial',
+  authors: [{ name: 'Desarrollador' }],
   openGraph: {
-    title: 'Interactive Org Chart',
-    description: 'Modern organization chart with CRUD operations',
+    title: 'Organigrama Interactivo',
+    description: 'Organigrama moderno con operaciones CRUD completas',
     type: 'website',
     images: ['/og-image.png'],
   },
