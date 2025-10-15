@@ -34,16 +34,17 @@ export const EmployeeNode = memo(({ data }: EmployeeNodeProps) => {
       <div className="relative">
         <Handle type="target" position={Position.Top} className="!bg-primary" />
 
-        <Card className="w-72 p-4 shadow-lg hover:shadow-xl transition-all duration-300 bg-white/90 backdrop-blur-sm border-2 border-white/20 hover:border-blue-200 hover:bg-white/95">
+        <Card className="w-72 p-4 shadow-lg hover:shadow-xl transition-all duration-300 bg-card border hover:border-primary/20 backdrop-blur-sm">
           <div className="flex flex-col gap-3">
             {/* Header with Avatar */}
             <div className="flex items-center gap-3">
-              <Avatar className="h-12 w-12 border-2 border-primary">
+              <Avatar className="h-12 w-12 border-2 border-primary/20 shadow-sm">
                 <AvatarImage
                   src={employee.image || "/placeholder.svg"}
                   alt={`${employee.name} ${employee.last_name}`}
+                  className="object-cover"
                 />
-                <AvatarFallback className="bg-primary text-primary-foreground font-semibold">{initials}</AvatarFallback>
+                <AvatarFallback className="bg-primary text-primary-foreground font-semibold text-sm">{initials}</AvatarFallback>
               </Avatar>
 
               <div className="flex-1 min-w-0">
@@ -67,8 +68,8 @@ export const EmployeeNode = memo(({ data }: EmployeeNodeProps) => {
             {/* Department Info */}
             <Tooltip>
               <TooltipTrigger asChild>
-                <div className="text-xs text-muted-foreground border-t pt-2">
-                  <p className="truncate font-medium">{employee.division}</p>
+                <div className="text-xs text-muted-foreground border-t border-border pt-2">
+                  <p className="truncate font-medium text-foreground/80">{employee.division}</p>
                   <p className="truncate">{employee.department}</p>
                 </div>
               </TooltipTrigger>
@@ -81,19 +82,19 @@ export const EmployeeNode = memo(({ data }: EmployeeNodeProps) => {
             {/* Status Badges */}
             <div className="flex gap-2 flex-wrap">
               {employee.isActive && (
-                <span className="text-xs px-2 py-0.5 bg-gradient-to-r from-green-100 to-green-50 text-green-700 rounded-full border border-green-200">
+                <span className="inline-flex items-center rounded-full px-2 py-1 text-xs font-medium bg-green-50 text-green-700 ring-1 ring-green-600/20">
                   Activo
                 </span>
               )}
               {employee.isHonorario && (
-                <span className="text-xs px-2 py-0.5 bg-gradient-to-r from-blue-100 to-blue-50 text-blue-700 rounded-full border border-blue-200">
+                <span className="inline-flex items-center rounded-full px-2 py-1 text-xs font-medium bg-blue-50 text-blue-700 ring-1 ring-blue-600/20">
                   Honorario
                 </span>
               )}
             </div>
 
             {/* Action Buttons */}
-            <div className="flex gap-1 pt-2 border-t border-slate-200">
+            <div className="flex gap-1 pt-2 border-t border-border">
               {hasChildren && (
                 <Tooltip>
                   <TooltipTrigger asChild>

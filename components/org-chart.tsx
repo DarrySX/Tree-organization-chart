@@ -203,7 +203,7 @@ export function OrgChart({ initialData }: OrgChartProps) {
   }
 
   return (
-    <div className="h-full w-full relative bg-white/50 backdrop-blur-sm rounded-lg border border-white/20 shadow-2xl overflow-hidden">
+    <div className="h-full w-full relative bg-background/50 backdrop-blur-sm rounded-lg border border-border/20 shadow-2xl overflow-hidden">
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -223,7 +223,7 @@ export function OrgChart({ initialData }: OrgChartProps) {
           className="opacity-30"
         />
         <Controls 
-          className="bg-white/80 backdrop-blur-sm border border-white/20 shadow-lg rounded-lg"
+          className="bg-card/80 backdrop-blur-sm border border-border/20 shadow-lg rounded-lg"
           showZoom={true}
           showFitView={true}
           showInteractive={true}
@@ -238,7 +238,7 @@ export function OrgChart({ initialData }: OrgChartProps) {
             Agregar Empleado
           </Button>
         </Panel>
-        <Panel position="bottom-left" className="m-4">
+        <Panel position="bottom-right" className="m-4">
           <div className="bg-white/80 backdrop-blur-sm rounded-lg border border-white/20 shadow-lg p-3">
             <div className="text-xs text-slate-600 space-y-1">
               <div className="flex items-center gap-2">
