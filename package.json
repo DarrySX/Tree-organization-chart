@@ -1,7 +1,28 @@
 {
-  "name": "org-chart-app",
-  "version": "0.1.0",
+  "name": "interactive-org-chart",
+  "version": "1.0.0",
+  "description": "A beautiful, interactive organization chart built with Next.js, React Flow, and Tailwind CSS",
   "private": true,
+  "keywords": [
+    "organization-chart",
+    "org-chart", 
+    "react-flow",
+    "nextjs",
+    "typescript",
+    "tailwindcss",
+    "employee-management",
+    "interactive-diagram"
+  ],
+  "author": "Your Name <your.email@example.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/tree-organization-chart.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/tree-organization-chart/issues"
+  },
+  "homepage": "https://github.com/yourusername/tree-organization-chart#readme",
   "scripts": {
     "build": "next build",
     "dev": "next dev",
@@ -14,9 +35,11 @@
     "@radix-ui/react-label": "latest",
     "@radix-ui/react-switch": "latest",
     "@radix-ui/react-tooltip": "latest",
+    "@vercel/analytics": "^1.5.0",
     "@xyflow/react": "latest",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "geist": "^1.5.1",
     "lucide-react": "^0.454.0",
     "next": "15.2.4",
     "react": "^19",

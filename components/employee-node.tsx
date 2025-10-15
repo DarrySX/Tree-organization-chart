@@ -34,7 +34,7 @@ export const EmployeeNode = memo(({ data }: EmployeeNodeProps) => {
       <div className="relative">
         <Handle type="target" position={Position.Top} className="!bg-primary" />
 
-        <Card className="w-64 p-4 shadow-lg hover:shadow-xl transition-shadow bg-card border-2 border-border">
+        <Card className="w-72 p-4 shadow-lg hover:shadow-xl transition-all duration-300 bg-white/90 backdrop-blur-sm border-2 border-white/20 hover:border-blue-200 hover:bg-white/95">
           <div className="flex flex-col gap-3">
             {/* Header with Avatar */}
             <div className="flex items-center gap-3">
@@ -81,29 +81,61 @@ export const EmployeeNode = memo(({ data }: EmployeeNodeProps) => {
             {/* Status Badges */}
             <div className="flex gap-2 flex-wrap">
               {employee.isActive && (
-                <span className="text-xs px-2 py-0.5 bg-green-100 text-green-700 rounded-full">Activo</span>
+                <span className="text-xs px-2 py-0.5 bg-gradient-to-r from-green-100 to-green-50 text-green-700 rounded-full border border-green-200">
+                  Activo
+                </span>
               )}
               {employee.isHonorario && (
-                <span className="text-xs px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full">Honorario</span>
+                <span className="text-xs px-2 py-0.5 bg-gradient-to-r from-blue-100 to-blue-50 text-blue-700 rounded-full border border-blue-200">
+                  Honorario
+                </span>
               )}
             </div>
 
             {/* Action Buttons */}
-            <div className="flex gap-1 pt-2 border-t">
+            <div className="flex gap-1 pt-2 border-t border-slate-200">
               {hasChildren && (
-                <Button variant="ghost" size="sm" onClick={onToggle} className="flex-1">
-                  {isExpanded ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
-                </Button>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button variant="ghost" size="sm" onClick={onToggle} className="flex-1 hover:bg-blue-50">
+                      {isExpanded ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>{isExpanded ? 'Colapsar' : 'Expandir'} subordinados</p>
+                  </TooltipContent>
+                </Tooltip>
               )}
-              <Button variant="ghost" size="sm" onClick={onAddChild}>
-                <UserPlus className="h-4 w-4" />
-              </Button>
-              <Button variant="ghost" size="sm" onClick={onEdit}>
-                <Edit className="h-4 w-4" />
-              </Button>
-              <Button variant="ghost" size="sm" onClick={onDelete}>
-                <Trash2 className="h-4 w-4" />
-              </Button>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="ghost" size="sm" onClick={onAddChild} className="hover:bg-green-50">
+                    <UserPlus className="h-4 w-4" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Agregar subordinado</p>
+                </TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="ghost" size="sm" onClick={onEdit} className="hover:bg-orange-50">
+                    <Edit className="h-4 w-4" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Editar empleado</p>
+                </TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="ghost" size="sm" onClick={onDelete} className="hover:bg-red-50 text-red-600 hover:text-red-700">
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Eliminar empleado</p>
+                </TooltipContent>
+              </Tooltip>
             </div>
           </div>
         </Card>

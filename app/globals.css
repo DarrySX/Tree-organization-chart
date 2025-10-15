@@ -3,6 +3,50 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Custom Grid Background */
+.bg-grid-slate-100 {
+  background-image: 
+    linear-gradient(to right, rgb(241 245 249 / 0.4) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(241 245 249 / 0.4) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Smooth animations */
+* {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(148 163 184 / 0.4);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(148 163 184 / 0.6);
+}
+
+/* React Flow custom styles */
+.react-flow__node.selected {
+  box-shadow: 0 0 0 3px rgb(59 130 246 / 0.3);
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: rgb(59 130 246);
+  stroke-width: 2;
+}
+
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);

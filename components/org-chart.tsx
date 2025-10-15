@@ -204,7 +204,7 @@ export function OrgChart({ initialData }: OrgChartProps) {
   }
 
   return (
-    <div className="h-screen w-full">
+    <div className="h-full w-full relative bg-white/50 backdrop-blur-sm rounded-lg border border-white/20 shadow-2xl overflow-hidden">
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -215,14 +215,47 @@ export function OrgChart({ initialData }: OrgChartProps) {
         minZoom={0.1}
         maxZoom={1.5}
         defaultViewport={{ x: 0, y: 0, zoom: 0.8 }}
+        className="bg-transparent"
       >
-        <Background />
-        <Controls />
-        <Panel position="top-right" className="flex gap-2">
-          <Button onClick={handleAddRoot} size="sm">
+        <Background 
+          gap={20} 
+          size={1} 
+          color="#e2e8f0" 
+          className="opacity-30"
+        />
+        <Controls 
+          className="bg-white/80 backdrop-blur-sm border border-white/20 shadow-lg rounded-lg"
+          showZoom={true}
+          showFitView={true}
+          showInteractive={true}
+        />
+        <Panel position="top-right" className="flex gap-2 m-4">
+          <Button 
+            onClick={handleAddRoot} 
+            size="sm" 
+            className="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white shadow-lg backdrop-blur-sm"
+          >
             <Plus className="h-4 w-4 mr-2" />
-            Agregar Empleado Raíz
+            Agregar Empleado
           </Button>
+        </Panel>
+        <Panel position="bottom-left" className="m-4">
+          <div className="bg-white/80 backdrop-blur-sm rounded-lg border border-white/20 shadow-lg p-3">
+            <div className="text-xs text-slate-600 space-y-1">
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                <span>Click para editar empleado</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                <span>Arrastra para mover</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                <span>Scroll para zoom</span>
+              </div>
+            </div>
+          </div>
         </Panel>
       </ReactFlow>
 
