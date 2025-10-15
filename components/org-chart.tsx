@@ -13,7 +13,7 @@ import {
   Panel,
 } from "@xyflow/react"
 import "@xyflow/react/dist/style.css"
-import type { Employee } from "@/types/employee"
+import type { Employee, EmployeeFormData } from "@/types/employee"
 import { EmployeeNode } from "./employee-node"
 import { Button } from "./ui/button"
 import { EmployeeDialog } from "./employee-dialog"
@@ -37,13 +37,31 @@ export function OrgChart({ initialData }: OrgChartProps) {
   const [dialogMode, setDialogMode] = useState<"add" | "edit" | null>(null)
   const [parentForAdd, setParentForAdd] = useState<number | null>(null)
 
+  const handleDelete = useCallback((employeeId: number) => {
+    if (employeeId === orgData.id) {
+      alert("No se puede eliminar el nodo raíz")
+      return
+    }
+
+    if (confirm("¿Está seguro de eliminar este empleado y todos sus subordinados?")) {
+      const newData = deleteEmployee(orgData, employeeId)
+      if (newData) {
+        setOrgData(newData)
+        setExpandedNodes((prev) => {
+          const newSet = new Set(prev)
+          newSet.delete(employeeId)
+          return newSet
+        })
+      }
+    }
+  }, [orgData, setExpandedNodes])
+
   const buildFlowData = useCallback(() => {
     const newNodes: Node[] = []
     const newEdges: Edge[] = []
 
     // Configuration for spacing
     const NODE_WIDTH = 320
-    const NODE_HEIGHT = 180
     const HORIZONTAL_SPACING = 80
     const VERTICAL_SPACING = 280
 
@@ -120,7 +138,7 @@ export function OrgChart({ initialData }: OrgChartProps) {
     traverse(orgData, 0, 0)
     setNodes(newNodes)
     setEdges(newEdges)
-  }, [orgData, expandedNodes, setNodes, setEdges])
+  }, [orgData, expandedNodes, setNodes, setEdges, handleDelete])
 
   useEffect(() => {
     buildFlowData()
@@ -143,25 +161,6 @@ export function OrgChart({ initialData }: OrgChartProps) {
     setDialogMode("edit")
   }
 
-  const handleDelete = (employeeId: number) => {
-    if (employeeId === orgData.id) {
-      alert("No se puede eliminar el nodo raíz")
-      return
-    }
-
-    if (confirm("¿Está seguro de eliminar este empleado y todos sus subordinados?")) {
-      const newData = deleteEmployee(orgData, employeeId)
-      if (newData) {
-        setOrgData(newData)
-        setExpandedNodes((prev) => {
-          const newSet = new Set(prev)
-          newSet.delete(employeeId)
-          return newSet
-        })
-      }
-    }
-  }
-
   const handleAddChild = (parentId: number) => {
     setParentForAdd(parentId)
     setDialogMode("add")
@@ -172,7 +171,7 @@ export function OrgChart({ initialData }: OrgChartProps) {
     setDialogMode("add")
   }
 
-  const handleSaveEmployee = (formData: any) => {
+  const handleSaveEmployee = (formData: EmployeeFormData) => {
     if (dialogMode === "add") {
       const newEmployee: Employee = {
         ...formData,
